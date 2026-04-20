@@ -1,0 +1,36 @@
+<!-- ============================================
+     VIEW - Template HTML
+     File ini HANYA berisi tampilan (View)
+     Sama seperti View di MVC tradisional (.cshtml, .blade.php)
+     ============================================ -->
+
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" id="features-tag">✨ Fitur Unggulan</span>
+      <h2 class="section-title" id="features-title">
+        Mengapa Memilih <span class="highlight">Angular?</span>
+      </h2>
+      <p class="section-subtitle">
+        Angular menyediakan semua yang kamu butuhkan untuk membangun aplikasi web modern
+      </p>
+    </div>
+
+    <div class="features-grid">
+      @for (feature of features; track feature.title; let i = $index) {
+        <div class="feature-card" [id]="'feature-card-' + i" [style.--card-color]="feature.color"
+             (click)="onFeatureClick(feature)">
+          <div class="card-glow"></div>
+          <div class="card-icon">{{ feature.icon }}</div>
+          <h3 class="card-title">{{ feature.title }}</h3>
+          <p class="card-desc">{{ feature.description }}</p>
+          <div class="card-arrow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M7 17L17 7M17 7H7M17 7v10"/>
+            </svg>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
